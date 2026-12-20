@@ -113,15 +113,17 @@ if [[ "$OS_TYPE" == "Linux" ]]; then
             g++ clang cmake ninja-build libx11-dev libxcursor-dev \
             libxi-dev libxrandr-dev libgl1-mesa-dev libfontconfig1-dev \
             libfreetype6-dev libharfbuzz-dev libpixman-1-dev zlib1g-dev \
-            wget unzip
+            libcurl4-openssl-dev wget unzip
     elif command -v yum &> /dev/null; then
         sudo yum groupinstall -y "Development Tools"
         sudo yum install -y cmake ninja-build libX11-devel libXcursor-devel \
             libXi-devel libXrandr-devel mesa-libGL-devel fontconfig-devel \
-            freetype-devel harfbuzz-devel pixman-devel zlib-devel wget unzip
+            freetype-devel harfbuzz-devel pixman-devel zlib-devel libcurl-devel \
+            wget unzip
     elif command -v pacman &> /dev/null; then
         sudo pacman -S --noconfirm base-devel cmake ninja libx11 libxcursor \
-            libxi libxrandr mesa fontconfig freetype2 harfbuzz pixman zlib wget unzip
+            libxi libxrandr mesa fontconfig freetype2 harfbuzz pixman zlib curl \
+            wget unzip
     else
         log_warn "Unknown package manager. Please install dependencies manually."
     fi
@@ -242,6 +244,7 @@ if [[ "$OS_TYPE" == "Linux" ]]; then
     CMAKE_ARGS+=(
         -DCMAKE_CXX_FLAGS=-stdlib=libstdc++
         -DCMAKE_EXE_LINKER_FLAGS=-stdlib=libstdc++
+        -DUSE_SHARED_CURL=ON
     )
     export CC=clang
     export CXX=clang++
@@ -332,6 +335,7 @@ Version: ${VERSION_CLEAN}
 Section: graphics
 Priority: optional
 Architecture: amd64
+Depends: libcurl4
 Maintainer: Aseprite Builder
 Description: Animated sprite editor & pixel art tool
  Aseprite is a pixel art tool to create 2D animations, sprites, and any kind of graphics for games.
@@ -400,6 +404,7 @@ depend = libglvnd
 depend = fontconfig
 depend = libcrypto.so=3-64
 depend = libssl.so=3-64
+depend = libcurl.so=4-64
 EOF
 
         (
