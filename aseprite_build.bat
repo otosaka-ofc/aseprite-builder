@@ -106,9 +106,15 @@ del /f /q "%ASE_ZIP%" 2>nul
 echo [+] Aseprite source extracted
 
 :: Download Skia
+set "SKIA_TAG=m124-08a5439a6b"
+if exist "%ASEPRITE_DIR%\laf\misc\skia-tag.txt" (
+    for /f "usebackq tokens=*" %%t in ("%ASEPRITE_DIR%\laf\misc\skia-tag.txt") do set "SKIA_TAG=%%t"
+)
+echo [+] Using Skia release: !SKIA_TAG!
+
 if not exist "%SKIA_ZIP%" (
     echo Downloading Skia library...
-    powershell -Command "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -Uri 'https://github.com/aseprite/skia/releases/download/m102-861e4743af/Skia-Windows-Release-x64.zip' -OutFile '%SKIA_ZIP%' -UseBasicParsing" || (
+    powershell -Command "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -Uri 'https://github.com/aseprite/skia/releases/download/!SKIA_TAG!/Skia-Windows-Release-x64.zip' -OutFile '%SKIA_ZIP%' -UseBasicParsing" || (
         echo [!] WARNING: Failed to download Skia
     )
 )

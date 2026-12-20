@@ -42,7 +42,7 @@ echo ""
 # Detect OS
 if [[ "$OSTYPE" == "linux-gnu"* ]]; then
     OS_TYPE="Linux"
-    SKIA_RELEASE="Skia-Linux-Release-x64-libstdc++.zip"
+    SKIA_RELEASE="Skia-Linux-Release-x64.zip"
     SKIA_ARCH="x64"
 elif [[ "$OSTYPE" == "darwin"* ]]; then
     OS_TYPE="macOS"
@@ -188,7 +188,16 @@ log_info "Aseprite source downloaded"
 # Download Skia
 log_info "Downloading Skia library for $OS_TYPE ($SKIA_ARCH)..."
 cd "${ROOT_DIR}"
-SKIA_URL="https://github.com/aseprite/skia/releases/download/m102-861e4743af/${SKIA_RELEASE}"
+
+# Use the Skia version required by the Aseprite source (laf submodule)
+SKIA_TAG=""
+if [[ -f "${ASEPRITE_DIR}/laf/misc/skia-tag.txt" ]]; then
+    SKIA_TAG=$(tr -d '[:space:]' < "${ASEPRITE_DIR}/laf/misc/skia-tag.txt")
+fi
+SKIA_TAG="${SKIA_TAG:-m124-08a5439a6b}"
+log_info "Using Skia release: ${SKIA_TAG}"
+
+SKIA_URL="https://github.com/aseprite/skia/releases/download/${SKIA_TAG}/${SKIA_RELEASE}"
 
 if command -v wget &> /dev/null; then
     wget -q --show-progress "${SKIA_URL}" -O skia.zip

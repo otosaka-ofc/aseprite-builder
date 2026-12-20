@@ -32,8 +32,13 @@ jobs:
 
       - name: Download Skia (Linux)
         run: |
-          wget https://github.com/aseprite/skia/releases/download/m102-861e4743af/Skia-Linux-Release-x64-libstdc++.zip
-          unzip Skia-Linux-Release-x64-libstdc++.zip -d skia
+          # Use the Skia version required by the Aseprite source (laf submodule)
+          SKIA_TAG=$(cat aseprite/laf/misc/skia-tag.txt 2>/dev/null | tr -d '[:space:]')
+          SKIA_TAG=${SKIA_TAG:-m124-08a5439a6b}
+          echo "Using Skia release: $SKIA_TAG"
+
+          wget "https://github.com/aseprite/skia/releases/download/${SKIA_TAG}/Skia-Linux-Release-x64.zip"
+          unzip -q Skia-Linux-Release-x64.zip -d skia
 
       - name: Configure Build
         run: |

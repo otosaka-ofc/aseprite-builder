@@ -57,11 +57,7 @@ jobs:
         run: |
           Invoke-WebRequest -Uri "https://github.com/aseprite/skia/releases/download/m124-08a5439a6b/Skia-Windows-Release-x64.zip" -OutFile "skia.zip" -UseBasicParsing
           Expand-Archive -Force "skia.zip" "skia"
-          
-          # Download icudtl.dat (required for ICU support)
-          mkdir skia\out\Release-x64 -Force
-          Invoke-WebRequest -Uri "https://github.com/aseprite/skia/releases/download/m124-08a5439a6b/icudtl.dat" -OutFile "skia/out/Release-x64/icudtl.dat" -UseBasicParsing
-          Write-Host "Skia extracted successfully with icudtl.dat"
+          Write-Host "Skia extracted successfully"
 
       - name: Initialize MSVC Environment
         uses: ilammy/msvc-dev-cmd@v1
@@ -124,9 +120,12 @@ jobs:
 
       - name: Download & Extract Skia
         run: |
-          wget https://github.com/aseprite/skia/releases/download/m124-08a5439a6b/Skia-Linux-Release-x64-libstdc++.zip
-          unzip Skia-Linux-Release-x64-libstdc++.zip -d skia
-          wget https://github.com/aseprite/skia/releases/download/m124-08a5439a6b/icudtl.dat -O skia/out/Release-x64/icudtl.dat
+          SKIA_TAG=$(cat aseprite/laf/misc/skia-tag.txt 2>/dev/null | tr -d '[:space:]')
+          SKIA_TAG=${SKIA_TAG:-m124-08a5439a6b}
+          echo "Using Skia release: $SKIA_TAG"
+
+          wget "https://github.com/aseprite/skia/releases/download/${SKIA_TAG}/Skia-Linux-Release-x64.zip"
+          unzip -q Skia-Linux-Release-x64.zip -d skia
 
       - name: Configure Build
         run: |
@@ -222,9 +221,12 @@ jobs:
 
       - name: Download & Extract Skia
         run: |
-          wget https://github.com/aseprite/skia/releases/download/m124-08a5439a6b/Skia-macOS-Release-arm64.zip
-          unzip Skia-macOS-Release-arm64.zip -d skia
-          wget https://github.com/aseprite/skia/releases/download/m124-08a5439a6b/icudtl.dat -O skia/out/Release-arm64/icudtl.dat
+          SKIA_TAG=$(cat aseprite/laf/misc/skia-tag.txt 2>/dev/null | tr -d '[:space:]')
+          SKIA_TAG=${SKIA_TAG:-m124-08a5439a6b}
+          echo "Using Skia release: $SKIA_TAG"
+
+          wget "https://github.com/aseprite/skia/releases/download/${SKIA_TAG}/Skia-macOS-Release-arm64.zip"
+          unzip -q Skia-macOS-Release-arm64.zip -d skia
 
       - name: Configure Build
         run: |
@@ -277,9 +279,12 @@ jobs:
 
       - name: Download & Extract Skia
         run: |
-          wget https://github.com/aseprite/skia/releases/download/m124-08a5439a6b/Skia-macOS-Release-x64.zip
-          unzip Skia-macOS-Release-x64.zip -d skia
-          wget https://github.com/aseprite/skia/releases/download/m124-08a5439a6b/icudtl.dat -O skia/out/Release-x64/icudtl.dat
+          SKIA_TAG=$(cat aseprite/laf/misc/skia-tag.txt 2>/dev/null | tr -d '[:space:]')
+          SKIA_TAG=${SKIA_TAG:-m124-08a5439a6b}
+          echo "Using Skia release: $SKIA_TAG"
+
+          wget "https://github.com/aseprite/skia/releases/download/${SKIA_TAG}/Skia-macOS-Release-x64.zip"
+          unzip -q Skia-macOS-Release-x64.zip -d skia
 
       - name: Configure Build
         run: |
