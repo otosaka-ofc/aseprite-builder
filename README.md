@@ -14,7 +14,7 @@ Aseprite is "source-available" software. This means while the pre-made versions 
 * **Local Builds:** Scripts for building on your own machine (Windows batch, Linux/macOS bash)
 * **Multiple Output Formats:**
   - Windows: Portable ZIP
-  - Linux: Portable TAR.GZ + .deb package
+  - Linux: Portable TAR.GZ + .deb package + CachyOS/Arch `.pkg.tar.zst`
   - macOS: ZIP (Apple Silicon & Intel)
 * **Automated Dependency Resolution:** Installs required tools and libraries automatically
 * **Dynamic Resource Optimization:** Uses available CPU cores for faster builds
@@ -131,6 +131,7 @@ Bash script that:
 - Downloads and compiles Aseprite
 - Creates portable archives (TAR.GZ for Linux, ZIP for macOS)
 - Generates .deb package on Linux (if dpkg-deb available)
+- Generates CachyOS/Arch `.pkg.tar.zst` package on Linux (if bsdtar and zstd available)
 - Creates DMG on macOS (if hdiutil available)
 - Detects Apple Silicon vs Intel Macs
 - Uses optimal Skia binaries for architecture
@@ -160,9 +161,10 @@ chmod +x aseprite_build.sh
 
 ### 2. `build-linux.yml` - Linux Build
 - **Runs on:** `ubuntu-latest`
-- **Output:** TAR.GZ (portable) + .deb package
+- **Output:** TAR.GZ (portable) + .deb package + CachyOS/Arch `.pkg.tar.zst`
 - **Trigger:** Manual with version input
 - **Time:** ~40-50 minutes
+- **Release:** Creates/updates a GitHub Release with the Linux packages
 - **Includes:** Desktop entry for application menu
 
 ### 3. `build-all-platforms.yml` - All Platforms (Recommended)
@@ -196,9 +198,12 @@ Aseprite-vX.X.X-Linux.tar.gz
   └── aseprite.ini
 
 Aseprite-vX.X.X-Linux.deb
+
+aseprite-X.X.X-1-x86_64.pkg.tar.zst
 ```
 - TAR.GZ: Extract anywhere and run `./aseprite`
 - DEB: Install via `sudo dpkg -i Aseprite-*-Linux.deb` then run `aseprite`
+- CachyOS / Arch: Install via `sudo pacman -U aseprite-*-x86_64.pkg.tar.zst` then run `aseprite`
 
 ### macOS
 ```
